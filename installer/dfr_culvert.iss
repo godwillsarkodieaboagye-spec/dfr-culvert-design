@@ -47,6 +47,25 @@ Type: filesandordirs; Name: "{app}\app\__pycache__"
 Type: filesandordirs; Name: "{app}\app\components\__pycache__"
 
 [Code]
+{ Stop any running copy of the app (python / pythonw started from the install folder),
+  so no old server keeps running on replaced files. }
+procedure StopRunningApp();
+var
+  ResultCode: Integer;
+  Cmd: String;
+begin
+  Cmd := '-NoProfile -ExecutionPolicy Bypass -Command "Get-Process python,pythonw -ErrorAction SilentlyContinue | ' +
+         'Where-Object { $_.Path -like ''' + ExpandConstant('{app}') + '\*'' } | Stop-Process -Force"';
+  Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), Cmd, '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Sleep(1500);
+end;
+
+function InitializeUninstall(): Boolean;
+begin
+  StopRunningApp();
+  Result := True;
+end;
+
 { Before upgrading, keep a copy of the data folder (users may have entered DFR / GMet values). }
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
@@ -54,6 +73,8 @@ var
   Dest: String;
 begin
   Result := '';
+  if DirExists(ExpandConstant('{app}')) then
+    StopRunningApp();
   if DirExists(ExpandConstant('{app}\data')) then
   begin
     Dest := ExpandConstant('{app}\data-backup-') + GetDateTimeString('yyyymmdd-hhnnss', #0, #0);

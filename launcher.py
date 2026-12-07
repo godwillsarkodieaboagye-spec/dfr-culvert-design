@@ -11,6 +11,7 @@ Other options:
   --make-shortcut   create the Desktop and Start-menu icons (Windows)
   --selftest        start the server, check it answers, stop it (used by the installer build)
   --browser         open in the normal web browser instead of an app window
+  --stop            stop a running copy of the app
 """
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ from pathlib import Path
 APP_NAME = "DFR Culvert Design"
 ROOT = Path(__file__).resolve().parent
 APP_SCRIPT = ROOT / "app" / "streamlit_app.py"
+VERSION = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").exists() else "dev"
 ICON = ROOT / "app" / "assets" / "dfr_culvert.ico"
 
 
@@ -148,21 +150,39 @@ def message(text: str, title: str = APP_NAME) -> None:
     print(text)
 
 
+def stop_pid(pid: int) -> None:
+    """Stop a server process (and its children) left from an earlier run."""
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True,
+                           creationflags=subprocess.CREATE_NO_WINDOW)
+        else:
+            os.kill(pid, 15)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def run(browser_mode: bool = False) -> int:
     info_file = state_dir() / "server.json"
-    # Already running? Open another window on it.
+    # Already running? Open another window on it, but only if it is this version from this
+    # folder. A server left from an older version (e.g. still running while the app was
+    # upgraded) has had its files replaced underneath it and must be restarted.
     try:
         info = json.loads(info_file.read_text())
-        if healthy(info["port"]):
+        same = info.get("version") == VERSION and info.get("root") == str(ROOT)
+        if same and healthy(info["port"]):
             open_window(info["port"], browser_mode)
             return 0
+        if info.get("pid"):
+            stop_pid(int(info["pid"]))
+            time.sleep(1.5)
     except Exception:  # noqa: BLE001
         pass
 
     port = free_port()
     log_path = state_dir() / "app.log"
     proc = start_server(port, log_path)
-    info_file.write_text(json.dumps({"port": port, "pid": proc.pid}))
+    info_file.write_text(json.dumps({"port": port, "pid": proc.pid, "version": VERSION, "root": str(ROOT)}))
     win = open_window(port, browser_mode)
     try:
         if not wait_healthy(port, proc):
@@ -247,6 +267,13 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if "--make-shortcut" in args:
         sys.exit(make_shortcuts())
+    if "--stop" in args:
+        try:
+            stop_pid(int(json.loads((state_dir() / "server.json").read_text())["pid"]))
+            (state_dir() / "server.json").unlink()
+        except Exception:  # noqa: BLE001
+            pass
+        sys.exit(0)
     if "--selftest" in args:
         sys.exit(selftest())
     sys.exit(run(browser_mode="--browser" in args))
