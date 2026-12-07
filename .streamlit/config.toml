@@ -1,0 +1,6 @@
+[server]
+# Serves app/static (the bundled map scripts) at /app/static
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false

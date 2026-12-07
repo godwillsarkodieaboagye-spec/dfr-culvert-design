@@ -80,7 +80,8 @@ def start_server(port: int, log_path: Path) -> subprocess.Popen:
     return subprocess.Popen(
         [python_console(), "-m", "streamlit", "run", str(APP_SCRIPT),
          "--server.port", str(port), "--server.address", "127.0.0.1", "--server.headless", "true",
-         "--browser.gatherUsageStats", "false", "--global.developmentMode", "false"],
+         "--browser.gatherUsageStats", "false", "--global.developmentMode", "false",
+         "--server.enableStaticServing", "true"],
         cwd=str(ROOT), stdout=log, stderr=subprocess.STDOUT, env=env, creationflags=flags)
 
 
@@ -198,6 +199,10 @@ def selftest() -> int:
         if ok:
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=10) as r:
                 ok = r.status == 200
+        if ok:  # the map's scripts are served by the app itself (no internet needed)
+            url = f"http://127.0.0.1:{port}/app/static/vendor/leaflet/leaflet.js"
+            with urllib.request.urlopen(url, timeout=10) as r:
+                ok = r.status == 200 and "javascript" in r.headers.get("Content-Type", "")
         print("SELFTEST", "OK" if ok else "FAILED", f"(port {port})")
         if not ok:
             print(Path(log_path).read_text(errors="replace")[-3000:])

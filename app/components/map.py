@@ -19,6 +19,7 @@ from shapely.geometry import mapping
 
 FLAG_COLOURS = {"ok": "#2563eb", "warn": "#d97706", "bad": "#dc2626"}
 GHANA_CENTER, GHANA_ZOOM = (7.95, -1.03), 7
+VENDOR = "/app/static/vendor"  # needs server.enableStaticServing (set by the launcher and .streamlit/config.toml)
 
 
 def crossing_status(flags: list[str]) -> str:
@@ -41,7 +42,16 @@ def build_map(road=None, relief=None) -> folium.Map:
     """Base map: tiles, road and relief culverts. Only changes when a new road is loaded
     or relief culverts are planned, so the user's view is kept while editing crossings."""
     m = folium.Map(location=GHANA_CENTER, zoom_start=GHANA_ZOOM, tiles=None, control_scale=True, max_zoom=20)
-    Fullscreen(position="topleft", title="Full screen", title_cancel="Exit full screen").add_to(m)
+    # Map scripts come from the app itself (app/static/vendor, served at /app/static), not
+    # from internet CDNs, so the map loads offline and where CDNs are blocked. jQuery,
+    # Bootstrap and the awesome-markers/font-awesome assets folium adds by default are
+    # not used by this app and are left out.
+    m.default_js = [("leaflet", f"{VENDOR}/leaflet/leaflet.js")]
+    m.default_css = [("leaflet_css", f"{VENDOR}/leaflet/leaflet.css")]
+    fs = Fullscreen(position="topleft", title="Full screen", title_cancel="Exit full screen")
+    fs.default_js = [("Control.FullScreen.js", f"{VENDOR}/leaflet.fullscreen/Control.FullScreen.js")]
+    fs.default_css = [("Control.FullScreen.css", f"{VENDOR}/leaflet.fullscreen/Control.FullScreen.css")]
+    fs.add_to(m)
     # max_native_zoom: beyond the zoom a tile server actually has, Leaflet enlarges the last
     # available tiles instead of showing the server's "map data not yet available" tiles
     # (Esri imagery over rural Ghana stops at zoom 17).

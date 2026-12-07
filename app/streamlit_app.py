@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import mimetypes
 import io
 import math
 import sys
@@ -17,6 +18,14 @@ import pandas as pd
 import streamlit as st
 from shapely.geometry import LineString
 from streamlit_folium import st_folium
+
+# Windows takes file types from the registry, which some programs change (e.g. ".js" as
+# text/plain). Streamlit serves the map component with those types and browsers then
+# refuse to run it, so register the correct types explicitly.
+for _ext, _type in ((".js", "text/javascript"), (".mjs", "text/javascript"), (".css", "text/css"),
+                    (".html", "text/html"), (".svg", "image/svg+xml"), (".json", "application/json"),
+                    (".png", "image/png"), (".woff2", "font/woff2")):
+    mimetypes.add_type(_type, _ext)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
