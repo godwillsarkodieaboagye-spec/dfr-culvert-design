@@ -37,6 +37,10 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\python\pythonw.exe"; Paramet
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\launcher.py"""; WorkingDir: "{app}"; IconFilename: "{app}\app\assets\dfr_culvert.ico"; Tasks: desktopicon
 
 [Run]
+; Prepare the app during installation (otherwise the first start is very slow): compile the
+; Python files and let the catchment engine (pysheds/numba) build its cache.
+Filename: "{app}\python\python.exe"; Parameters: "-m compileall -q -j 0 ""{app}\culvert"" ""{app}\app"" ""{app}\python\Lib\site-packages"""; WorkingDir: "{app}"; Flags: runhidden waituntilterminated; StatusMsg: "Preparing the app for first use (1-3 minutes)..."
+Filename: "{app}\python\python.exe"; Parameters: "-c ""import pysheds.grid, culvert.catchment, culvert.landcover, geopandas"""; WorkingDir: "{app}"; Flags: runhidden waituntilterminated; StatusMsg: "Preparing the catchment engine..."
 Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\launcher.py"""; WorkingDir: "{app}"; Description: "Start {#AppName} now"; Flags: postinstall nowait skipifsilent
 
 [UninstallDelete]

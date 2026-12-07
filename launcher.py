@@ -210,6 +210,21 @@ def run(browser_mode: bool = False) -> int:
     return 0
 
 
+def page_renders() -> bool:
+    try:
+        from streamlit.testing.v1 import AppTest
+
+        t0 = time.time()
+        at = AppTest.from_file(str(APP_SCRIPT), default_timeout=300).run()
+        labels = [r.label for r in at.radio]
+        ok = not at.exception and "Catchment source" in labels
+        print(f"page run in {time.time() - t0:.1f} s; exceptions: {[e.value for e in at.exception][:2]}")
+        return ok
+    except Exception as exc:  # noqa: BLE001
+        print("page check failed:", exc)
+        return False
+
+
 def selftest() -> int:
     port = free_port(8650)
     log_path = Path(tempfile.gettempdir()) / "dfr_culvert_selftest.log"
@@ -223,6 +238,8 @@ def selftest() -> int:
             url = f"http://127.0.0.1:{port}/app/static/vendor/leaflet/leaflet.js"
             with urllib.request.urlopen(url, timeout=10) as r:
                 ok = r.status == 200 and "javascript" in r.headers.get("Content-Type", "")
+        if ok:  # run the whole page once, headless, and check it renders without errors
+            ok = page_renders()
         print("SELFTEST", "OK" if ok else "FAILED", f"(port {port})")
         if not ok:
             print(Path(log_path).read_text(errors="replace")[-3000:])

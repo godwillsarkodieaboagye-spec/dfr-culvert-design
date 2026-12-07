@@ -22,8 +22,6 @@ if not hasattr(np, "in1d"):  # pysheds 0.5 still calls np.in1d, removed in numpy
 
 import rasterio
 from pyproj import Transformer
-from pysheds.grid import Grid
-from pysheds.sview import Raster, ViewFinder
 from rasterio import features
 from shapely.geometry import LineString, MultiLineString, Point, mapping, shape
 from shapely.ops import transform as shp_transform
@@ -96,6 +94,11 @@ class Delineator:
                                       transform=self.transform, fill=0, all_touched=True)
             dem[burn == 1] -= burn_depth_m
             self.notes.append(f"Streams burned into DEM ({int(burn.sum())} cells, {burn_depth_m} m).")
+
+        # pysheds compiles its routines when first imported (seconds, or minutes on a slow
+        # PC with antivirus scanning), so it is imported only when a catchment is traced.
+        from pysheds.grid import Grid
+        from pysheds.sview import Raster, ViewFinder
 
         vf = ViewFinder(affine=self.transform, shape=dem.shape, nodata=np.nan, crs=self.crs.to_wkt())
         r = Raster(dem, viewfinder=vf)

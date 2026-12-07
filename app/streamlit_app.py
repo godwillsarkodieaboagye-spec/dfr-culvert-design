@@ -31,6 +31,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+_ICON = Path(__file__).resolve().parent / "assets" / "dfr_culvert.png"
+st.set_page_config(page_title="DFR Culvert Design", page_icon=str(_ICON) if _ICON.exists() else "🌧️",
+                   layout="wide")
+_loading = st.empty()
+_loading.caption("Loading DFR Culvert Design…")
 from components.map import (build_map, build_overlay, crossing_id_from_tooltip,  # noqa: E402
                             crossing_status)
 
@@ -40,10 +45,8 @@ from culvert.config import load_design_data  # noqa: E402
 from culvert.design import (CrossingInput, design_crossing, inlet_from_data, message_kind,  # noqa: E402
                             sizes_from_data)
 from culvert.runoff import LandUsePart  # noqa: E402
+_loading.empty()
 
-_ICON = Path(__file__).resolve().parent / "assets" / "dfr_culvert.png"
-st.set_page_config(page_title="DFR Culvert Design", page_icon=str(_ICON) if _ICON.exists() else "🌧️",
-                   layout="wide")
 
 ss = st.session_state
 DEFAULTS = {"road": None, "auto": None, "manual": [], "results": [], "idf_extra": None,
