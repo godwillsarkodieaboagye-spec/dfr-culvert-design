@@ -46,7 +46,9 @@ def test_crossings_with_existing_culverts():
 
 
 def test_template_file_reads_spans_and_remarks():
-    pts, _ = csvgeo.read_crossings_csv("examples/culvert_locations_TEMPLATE.csv")
+    from pathlib import Path
+    tpl = Path(__file__).resolve().parent.parent / "examples" / "culvert_locations_TEMPLATE.csv"
+    pts, _ = csvgeo.read_crossings_csv(tpl)
     assert pts[0]["existing"]["existing_span_m"] == 0.6 and pts[0]["remarks"] == "partly silted"
     assert pts[2]["existing"] == {"existing": "box", "existing_span_m": 2.0, "existing_rise_m": 1.5,
                                   "existing_barrels": 1}
