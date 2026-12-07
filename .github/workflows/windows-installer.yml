@@ -4,6 +4,11 @@ on:
   push:
     tags: ["v*"]          # e.g. git tag v1.0.0 && git push --tags  → builds and publishes a release
   workflow_dispatch:      # or run it by hand from the Actions tab
+    inputs:
+      release:
+        description: "Publish a release (tag v<VERSION file>) when the build passes"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,7 +28,9 @@ jobs:
         id: v
         shell: pwsh
         run: |
-          if ("${{ github.ref_type }}" -eq "tag") { $v = "${{ github.ref_name }}".TrimStart("v") } else { $v = (Get-Content VERSION).Trim() + "-dev.${{ github.run_number }}" }
+          if ("${{ github.ref_type }}" -eq "tag") { $v = "${{ github.ref_name }}".TrimStart("v") }
+          elseif ("${{ inputs.release }}" -eq "true") { $v = (Get-Content VERSION).Trim() }
+          else { $v = (Get-Content VERSION).Trim() + "-dev.${{ github.run_number }}" }
           "version=$v" >> $env:GITHUB_OUTPUT
 
       - name: Build app folder and run tests with the bundled Python
@@ -62,12 +69,12 @@ jobs:
           path: dist/*.exe
           retention-days: 30
 
-      - name: Publish release (tags only)
-        if: github.ref_type == 'tag'
+      - name: Publish release (tag push, or manual run with "release" ticked)
+        if: github.ref_type == 'tag' || inputs.release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" dist\*.exe --title "DFR Culvert Design ${{ steps.v.outputs.version }}" --notes "Windows 10/11 installer. Download the .exe, run it, then start the app from the Desktop or Start-menu icon."
+        run: gh release create "v${{ steps.v.outputs.version }}" dist\*.exe --target "${{ github.sha }}" --title "DFR Culvert Design ${{ steps.v.outputs.version }}" --notes "Windows 10/11 installer. Download the .exe, run it, then start the app from the Desktop or Start-menu icon."
 
   tests-linux:
     runs-on: ubuntu-latest
