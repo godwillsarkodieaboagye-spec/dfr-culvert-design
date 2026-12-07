@@ -1,0 +1,80 @@
+name: Windows installer
+
+on:
+  push:
+    tags: ["v*"]          # e.g. git tag v1.0.0 && git push --tags  → builds and publishes a release
+  workflow_dispatch:      # or run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Version
+        id: v
+        shell: pwsh
+        run: |
+          if ("${{ github.ref_type }}" -eq "tag") { $v = "${{ github.ref_name }}".TrimStart("v") } else { $v = (Get-Content VERSION).Trim() + "-dev.${{ github.run_number }}" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build app folder and run tests with the bundled Python
+        shell: pwsh
+        run: ./installer/build_windows.ps1 -Version "${{ steps.v.outputs.version }}"
+
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          & $iscc "/DAppVersion=${{ steps.v.outputs.version }}" installer\dfr_culvert.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+
+      - name: Test the installer (silent install, start-up check, uninstall)
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist\DFR-Culvert-Design-Setup-*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/TASKS=desktopicon" -Wait
+          $app = Join-Path $env:LOCALAPPDATA "Programs\DFR Culvert Design"
+          if (-not (Test-Path "$app\python\pythonw.exe")) { throw "not installed" }
+          $lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) "DFR Culvert Design.lnk"
+          if (-not (Test-Path $lnk)) { throw "desktop icon missing" }
+          Push-Location $app
+          & "$app\python\python.exe" launcher.py --selftest
+          if ($LASTEXITCODE -ne 0) { throw "installed app failed to start" }
+          Pop-Location
+          Start-Process "$app\unins000.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES" -Wait
+          Start-Sleep 5
+          if (Test-Path "$app\python") { throw "uninstall left the program behind" }
+          "Installer OK: $($setup.Name) ($([math]::Round($setup.Length/1MB)) MB)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DFR-Culvert-Design-Setup-${{ steps.v.outputs.version }}
+          path: dist/*.exe
+          retention-days: 30
+
+      - name: Publish release (tags only)
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" dist\*.exe --title "DFR Culvert Design ${{ steps.v.outputs.version }}" --notes "Windows 10/11 installer. Download the .exe, run it, then start the app from the Desktop or Start-menu icon."
+
+  tests-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q

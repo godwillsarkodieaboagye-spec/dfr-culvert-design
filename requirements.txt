@@ -1,0 +1,17 @@
+# Tested versions (Python 3.12, Windows 10/11 and Linux)
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+PyYAML==6.0.3
+streamlit==1.67.0
+streamlit-folium==0.28.1
+folium==1.0.0
+pysheds==0.5
+rasterio==1.5.2
+geopandas==1.2.0
+shapely==2.2.0
+pyproj==3.8.0
+requests==2.34.2
+reportlab==5.0.1
+openpyxl==3.1.5
+pytest==9.1.1

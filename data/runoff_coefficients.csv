@@ -1,0 +1,64 @@
+land_cover,soil,slope_class,C,source
+Forest / woodland,permeable,flat,0.10,Schwab et al. rural table - PROVISIONAL
+Forest / woodland,permeable,rolling,0.25,Schwab et al. rural table - PROVISIONAL
+Forest / woodland,permeable,hilly,0.30,Schwab et al. rural table - PROVISIONAL
+Forest / woodland,moderate,flat,0.30,Schwab et al. rural table - PROVISIONAL
+Forest / woodland,moderate,rolling,0.35,Schwab et al. rural table - PROVISIONAL
+Forest / woodland,moderate,hilly,0.50,Schwab et al. rural table - PROVISIONAL
+Forest / woodland,impermeable,flat,0.40,Schwab et al. rural table - PROVISIONAL
+Forest / woodland,impermeable,rolling,0.50,Schwab et al. rural table - PROVISIONAL
+Forest / woodland,impermeable,hilly,0.60,Schwab et al. rural table - PROVISIONAL
+Savannah / grassland,permeable,flat,0.10,Schwab et al. rural table (pasture) - PROVISIONAL
+Savannah / grassland,permeable,rolling,0.16,Schwab et al. rural table (pasture) - PROVISIONAL
+Savannah / grassland,permeable,hilly,0.22,Schwab et al. rural table (pasture) - PROVISIONAL
+Savannah / grassland,moderate,flat,0.30,Schwab et al. rural table (pasture) - PROVISIONAL
+Savannah / grassland,moderate,rolling,0.36,Schwab et al. rural table (pasture) - PROVISIONAL
+Savannah / grassland,moderate,hilly,0.42,Schwab et al. rural table (pasture) - PROVISIONAL
+Savannah / grassland,impermeable,flat,0.40,Schwab et al. rural table (pasture) - PROVISIONAL
+Savannah / grassland,impermeable,rolling,0.55,Schwab et al. rural table (pasture) - PROVISIONAL
+Savannah / grassland,impermeable,hilly,0.60,Schwab et al. rural table (pasture) - PROVISIONAL
+Cultivated / farmland,permeable,flat,0.30,Schwab et al. rural table - PROVISIONAL
+Cultivated / farmland,permeable,rolling,0.40,Schwab et al. rural table - PROVISIONAL
+Cultivated / farmland,permeable,hilly,0.52,Schwab et al. rural table - PROVISIONAL
+Cultivated / farmland,moderate,flat,0.50,Schwab et al. rural table - PROVISIONAL
+Cultivated / farmland,moderate,rolling,0.60,Schwab et al. rural table - PROVISIONAL
+Cultivated / farmland,moderate,hilly,0.72,Schwab et al. rural table - PROVISIONAL
+Cultivated / farmland,impermeable,flat,0.60,Schwab et al. rural table - PROVISIONAL
+Cultivated / farmland,impermeable,rolling,0.70,Schwab et al. rural table - PROVISIONAL
+Cultivated / farmland,impermeable,hilly,0.82,Schwab et al. rural table - PROVISIONAL
+Bare / eroded laterite,permeable,flat,0.50,PROVISIONAL estimate - replace with DFR manual
+Bare / eroded laterite,permeable,rolling,0.60,PROVISIONAL estimate - replace with DFR manual
+Bare / eroded laterite,permeable,hilly,0.70,PROVISIONAL estimate - replace with DFR manual
+Bare / eroded laterite,moderate,flat,0.60,PROVISIONAL estimate - replace with DFR manual
+Bare / eroded laterite,moderate,rolling,0.70,PROVISIONAL estimate - replace with DFR manual
+Bare / eroded laterite,moderate,hilly,0.80,PROVISIONAL estimate - replace with DFR manual
+Bare / eroded laterite,impermeable,flat,0.70,PROVISIONAL estimate - replace with DFR manual
+Bare / eroded laterite,impermeable,rolling,0.80,PROVISIONAL estimate - replace with DFR manual
+Bare / eroded laterite,impermeable,hilly,0.90,PROVISIONAL estimate - replace with DFR manual
+Village / built-up,permeable,flat,0.50,PROVISIONAL estimate - replace with DFR manual
+Village / built-up,permeable,rolling,0.55,PROVISIONAL estimate - replace with DFR manual
+Village / built-up,permeable,hilly,0.60,PROVISIONAL estimate - replace with DFR manual
+Village / built-up,moderate,flat,0.55,PROVISIONAL estimate - replace with DFR manual
+Village / built-up,moderate,rolling,0.60,PROVISIONAL estimate - replace with DFR manual
+Village / built-up,moderate,hilly,0.65,PROVISIONAL estimate - replace with DFR manual
+Village / built-up,impermeable,flat,0.60,PROVISIONAL estimate - replace with DFR manual
+Village / built-up,impermeable,rolling,0.65,PROVISIONAL estimate - replace with DFR manual
+Village / built-up,impermeable,hilly,0.70,PROVISIONAL estimate - replace with DFR manual
+Road / paved surface,permeable,flat,0.85,PROVISIONAL estimate - replace with DFR manual
+Road / paved surface,permeable,rolling,0.88,PROVISIONAL estimate - replace with DFR manual
+Road / paved surface,permeable,hilly,0.90,PROVISIONAL estimate - replace with DFR manual
+Road / paved surface,moderate,flat,0.85,PROVISIONAL estimate - replace with DFR manual
+Road / paved surface,moderate,rolling,0.88,PROVISIONAL estimate - replace with DFR manual
+Road / paved surface,moderate,hilly,0.90,PROVISIONAL estimate - replace with DFR manual
+Road / paved surface,impermeable,flat,0.88,PROVISIONAL estimate - replace with DFR manual
+Road / paved surface,impermeable,rolling,0.90,PROVISIONAL estimate - replace with DFR manual
+Road / paved surface,impermeable,hilly,0.95,PROVISIONAL estimate - replace with DFR manual
+Water / wetland,permeable,flat,1.00,PROVISIONAL - rain on water / saturated wetland
+Water / wetland,permeable,rolling,1.00,PROVISIONAL - rain on water / saturated wetland
+Water / wetland,permeable,hilly,1.00,PROVISIONAL - rain on water / saturated wetland
+Water / wetland,moderate,flat,1.00,PROVISIONAL - rain on water / saturated wetland
+Water / wetland,moderate,rolling,1.00,PROVISIONAL - rain on water / saturated wetland
+Water / wetland,moderate,hilly,1.00,PROVISIONAL - rain on water / saturated wetland
+Water / wetland,impermeable,flat,1.00,PROVISIONAL - rain on water / saturated wetland
+Water / wetland,impermeable,rolling,1.00,PROVISIONAL - rain on water / saturated wetland
+Water / wetland,impermeable,hilly,1.00,PROVISIONAL - rain on water / saturated wetland

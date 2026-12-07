@@ -1,0 +1,78 @@
+# Design criteria for DFR feeder-road culverts.
+# PROVISIONAL defaults: replace each value with the figure in the DFR / GHA
+# drainage design manual and set `provisional: false` once checked.
+provisional: true
+source: "Provisional defaults pending DFR/GHA drainage manual values"
+
+# Design return period (years) by structure type
+return_period:
+  pipe_culvert: 10
+  box_culvert: 25
+  check_flood: 50          # used for the overtopping / robustness check
+
+# Hydrologic method selection by catchment area (km2)
+rational_max_area_km2: 2.5     # above this the rational method is not used
+both_methods_from_km2: 1.0     # between this and the max, rational and TRRL shown side by side
+small_catchment_flag_ha: 5.0   # below this, DEM delineation flagged for site check
+
+# Time of concentration
+tc_min_minutes: 10.0
+tc_method: kirpich             # kirpich | bransby_williams
+
+# Rainfall
+climate_uplift_percent: 10.0   # applied to design rainfall intensity
+daily_to_24h_factor: 1.13      # fixed-time daily -> sliding 24-h maximum (Hershfield/WMO)
+# Short-duration ratio for converting 24-h depth to duration t (hours):
+#   P_t = P_24 * (t / 24) ** short_duration_exponent
+short_duration_exponent: 0.3333   # empirical one-third rule; replace with GMet/DFR ratios
+
+# Runoff coefficient return-period adjustment (C * factor, capped at 1.0)
+c_return_period_factor:
+  2: 1.0
+  5: 1.0
+  10: 1.0
+  25: 1.1
+  50: 1.2
+  100: 1.25
+
+# Culvert hydraulic limits
+max_hw_over_d: 1.2             # allowable headwater / culvert rise
+freeboard_m: 0.3               # headwater must stay this far below road edge
+min_cover_m: 0.6               # fill over culvert crown
+max_outlet_velocity_m_s: 3.0   # above this, outlet protection (riprap/apron) required
+max_barrels: 3
+# Share of the culvert opening assumed lost to sediment / debris when computing
+# headwater (0 = clear). Applied to new designs and to existing-culvert checks.
+blockage_percent: 20.0
+min_pipe_diameter_m: 0.6
+manning_n:
+  concrete: 0.013
+  corrugated_metal: 0.024
+
+# Soil group from SoilGrids texture (topsoil 5-15 cm), used for the runoff coefficient
+soil_groups:
+  permeable_min_sand_percent: 70     # sandy, free-draining
+  permeable_max_clay_percent: 15
+  impermeable_min_clay_percent: 35   # clayey / tight soils
+  # anything else -> moderate
+
+# Relief (cross-drain) culverts: take side-drain water across the road.
+# PROVISIONAL: replace with DFR drainage manual values.
+relief:
+  contributing_width_m: 30.0     # road half-width + verge + hillside strip draining to the side drain
+  strip_c: 0.6                   # runoff coefficient of that strip
+  drain_bottom_width_m: 0.4      # trapezoidal side drain
+  drain_side_slope: 1.0          # horizontal : vertical
+  drain_depth_m: 0.6
+  drain_freeboard_m: 0.1
+  drain_manning_n: 0.030         # unlined laterite / earth
+  drain_max_velocity_m_s: 1.5    # unlined drain erodes above this
+  max_spacing_m: 200.0
+  min_spacing_m: 20.0
+  min_practical_spacing_m: 40.0   # if velocity alone needs closer spacing, line the drain instead
+  flat_gradient: 0.003           # gradients below this are treated as flat
+  profile_step_m: 10.0
+  profile_smoothing_m: 90.0      # moving-average window to remove 30 m DEM noise
+  skip_near_stream_m: 50.0       # no relief culvert this close to a stream crossing
+  barrel_length_m: 8.0
+  fill_height_m: 1.5             # road level above relief culvert invert (600 mm pipe needs ~1.3 m for cover)

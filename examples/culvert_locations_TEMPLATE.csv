@@ -1,0 +1,4 @@
+culvert_id,lat,lon,type,diameter_or_span,rise,barrels,condition
+CV1,6.622576,-0.774034,pipe,600,,1,partly silted
+CV2,6.625001,-0.770498,pipe,900,,2,good
+CV3,6.629800,-0.759900,box,2.0,1.5,1,cracked wingwall

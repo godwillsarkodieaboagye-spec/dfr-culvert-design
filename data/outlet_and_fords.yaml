@@ -1,0 +1,31 @@
+# Outlet protection (riprap apron) and low-water crossings.
+# Values recalled from FHWA HEC-14 (riprap aprons) and common low-volume-road practice;
+# they could NOT be checked against the source documents. Check each value against
+# HEC-14 / the DFR manual, then set `verified: true`.
+verified: false
+source: "UNVERIFIED - check against FHWA HEC-14 Ch.10 and DFR manual"
+
+riprap_apron:
+  # D50 = d50_coeff * D * (Q / (sqrt(g) * D^2.5))^(4/3) * (D / TW)     (HEC-14 Eq. 10.4)
+  # For boxes the term Q / (sqrt(g) * B * D^1.5) is used (per unit width form).
+  d50_coeff: 0.2
+  min_tailwater_over_d: 0.4      # TW used when tailwater is unknown or lower than this × D
+  width_extra_each_side_d: 1.0   # apron width = total opening width + 2 × this × D
+  # Riprap classes: D50 (m), apron length (× D), apron thickness (× D50)
+  classes:
+    - {name: "Class 1", d50: 0.125, length_d: 4, thickness_d50: 3.5}
+    - {name: "Class 2", d50: 0.150, length_d: 4, thickness_d50: 3.3}
+    - {name: "Class 3", d50: 0.250, length_d: 5, thickness_d50: 2.4}
+    - {name: "Class 4", d50: 0.350, length_d: 6, thickness_d50: 2.2}
+    - {name: "Class 5", d50: 0.500, length_d: 7, thickness_d50: 2.0}
+    - {name: "Class 6", d50: 0.550, length_d: 8, thickness_d50: 2.0}
+
+low_water_crossings:
+  offer_when_q_above_m3_s: 10.0  # also offered whenever no standard culvert works
+  weir_coefficient: 1.7          # broad-crested weir, Q = C L H^1.5 (SI)
+  drift_max_depth_m: 0.3         # max water depth over a drift for vehicles to pass
+  vent_return_period: 2          # vented ford pipes carry this flow without overtopping
+  vent_deck_thickness_m: 0.3     # deck slab above pipe crown
+  vent_barrel_length_m: 5.0      # width of the ford deck (pipe length)
+  vent_max_pipes: 8
+  vent_max_overtop_depth_m: 0.5  # depth over the deck at the design flow

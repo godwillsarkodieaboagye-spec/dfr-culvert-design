@@ -1,0 +1,52 @@
+# TRRL East African flood model (Fiddes 1977, TRRL Laboratory Report 706).
+#
+#   Q = F · CA · (P − Y) · A / (3.6 · TB)          Q m³/s, P,Y mm, A km², TB h
+#   CA = CS · CW · CL                               contributing-area coefficient
+#   TB = TP + 2.3·K + TA                            base time (h)
+#
+# The structure follows LR706 (runoff volume over the base time × peak flow
+# factor F). EVERY NUMBER BELOW IS UNVERIFIED: it could not be checked against
+# LR706 when this file was written. Check each value against LR706 or the
+# DFR/GHA drainage manual, then set `verified: true`. Until then every TRRL
+# result carries an "unverified coefficients" warning.
+verified: false
+source: "UNVERIFIED placeholders - check against TRRL LR706 / DFR manual"
+
+peak_flow_factor_F: 2.8
+initial_retention_Y_mm: 5.0
+rainfall_time_TP_h: 0.75          # storm rainfall time
+
+# Design storm depth P = point 24-h rainfall × areal reduction factor
+# ARF = 1 − arf_coefficient · A^arf_exponent  (A in km²)
+arf_coefficient: 0.04
+arf_exponent: 0.36
+
+# Standard contributing-area coefficient CS by catchment type (slope class).
+cs_by_catchment_type:
+  "Flat, permeable soils": 0.15
+  "Gently rolling, moderate soils": 0.30
+  "Rolling, impermeable soils": 0.45
+  "Steep, impermeable / thin soils": 0.60
+
+# Catchment wetness factor CW by climate zone.
+cw_by_zone:
+  "Wet (forest zone)": 1.0
+  "Intermediate (transition zone)": 0.75
+  "Dry (savannah zone)": 0.5
+
+# Land-use factor CL.
+cl_by_land_use:
+  "Forest / dense vegetation": 0.5
+  "Mixed farmland / bush": 1.0
+  "Cultivated / bare / compacted": 1.5
+
+# Surface lag time K (h) by catchment type.
+k_by_catchment_type:
+  "Flat, permeable soils": 0.5
+  "Gently rolling, moderate soils": 0.3
+  "Rolling, impermeable soils": 0.2
+  "Steep, impermeable / thin soils": 0.1
+
+# Attenuation time TA (h) = ta_coefficient · L(km) / (Q^0.25 · S^0.5)   S in m/m
+# solved iteratively with Q.
+ta_coefficient: 0.028

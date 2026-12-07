@@ -1,0 +1,12 @@
+code,worldcover_class,land_cover
+10,Tree cover,Forest / woodland
+20,Shrubland,Savannah / grassland
+30,Grassland,Savannah / grassland
+40,Cropland,Cultivated / farmland
+50,Built-up,Village / built-up
+60,Bare / sparse vegetation,Bare / eroded laterite
+70,Snow and ice,Bare / eroded laterite
+80,Permanent water bodies,Water / wetland
+90,Herbaceous wetland,Water / wetland
+95,Mangroves,Water / wetland
+100,Moss and lichen,Savannah / grassland

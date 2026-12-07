@@ -1,0 +1,11 @@
+name,shape,material,span_m,rise_m,wall_m,source
+Pipe 600,circular,concrete,0.60,0.60,0.075,PROVISIONAL - confirm DFR standard
+Pipe 900,circular,concrete,0.90,0.90,0.100,PROVISIONAL - confirm DFR standard
+Pipe 1200,circular,concrete,1.20,1.20,0.125,PROVISIONAL - confirm DFR standard
+Box 1.0x1.0,box,concrete,1.00,1.00,0.200,PROVISIONAL - confirm DFR standard
+Box 1.5x1.5,box,concrete,1.50,1.50,0.250,PROVISIONAL - confirm DFR standard
+Box 2.0x1.5,box,concrete,2.00,1.50,0.250,PROVISIONAL - confirm DFR standard
+Box 2.0x2.0,box,concrete,2.00,2.00,0.250,PROVISIONAL - confirm DFR standard
+Box 2.5x2.0,box,concrete,2.50,2.00,0.300,PROVISIONAL - confirm DFR standard
+Box 3.0x2.0,box,concrete,3.00,2.00,0.300,PROVISIONAL - confirm DFR standard
+Box 3.0x3.0,box,concrete,3.00,3.00,0.300,PROVISIONAL - confirm DFR standard

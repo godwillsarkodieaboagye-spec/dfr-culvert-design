@@ -1,0 +1,7 @@
+inlet_id,shape,description,form,K,M,c,Y,ke,slope_coeff,verified,source
+pipe_sq_headwall,circular,Concrete pipe - square edge with headwall,1,0.0098,2.0,0.0398,0.67,0.5,-0.5,true,HDS-5 Chart 1 scale 1 (confirmed in published table)
+pipe_groove_headwall,circular,Concrete pipe - groove end with headwall,1,0.0018,2.0,0.0292,0.74,0.2,-0.5,true,HDS-5 Chart 1 scale 2 (confirmed in published table)
+pipe_groove_projecting,circular,Concrete pipe - groove end projecting,1,0.0045,2.0,0.0317,0.69,0.2,-0.5,false,HDS-5 Chart 1 scale 3 - VERIFY
+box_wing_30_75,box,Box - wingwalls flared 30-75 deg square edge,1,0.026,1.0,0.0347,0.81,0.4,-0.5,false,HDS-5 Chart 8 scale 1 - VERIFY
+box_wing_90_15,box,Box - wingwalls flared 90 or 15 deg square edge,1,0.061,0.75,0.0400,0.80,0.5,-0.5,false,HDS-5 Chart 8 scale 2 - VERIFY
+box_wing_0,box,Box - wingwalls parallel (0 deg) square edge,1,0.061,0.75,0.0423,0.82,0.7,-0.5,false,HDS-5 Chart 8 scale 3 - VERIFY
